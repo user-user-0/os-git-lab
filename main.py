@@ -20,7 +20,28 @@ def get_guess(low, high):
             return num
 
 
+def check_answer(guess, secret):
+    if guess < secret:
+        print("Загаданное число больше")
+        return False
+    elif guess > secret:
+        print("Загаданное число меньше")
+        return False
+    else:
+        print("Угадал!")
+        return True
+
+
 low = 1
 high = 100
 secret = generate_number(low, high)
-print(f"Угадай число от {low} до {high}")
+tries = 0
+
+print(f"Компьютер загадал число от {low} до {high}.")
+
+while True:
+    guess = get_guess(low, high)
+    tries += 1
+    if check_answer(guess, secret):
+        print(f"Количество попыток: {tries}")
+        break
